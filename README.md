@@ -32,3 +32,43 @@ dotnet build -t:Run -f net10.0-maccatalyst
 ```
 
 `global.json` pins the SDK to 10.0.103 with `rollForward: latestPatch`. Delete it, or change it, if your MAUI workload is installed for a different SDK.
+
+## UI tests
+
+`UITests/` has Appium and NUnit UI tests for the shopping list, written up in [Automated UI testing for mobile apps](https://seansparkman.codes/blog/automated-ui-testing-for-mobile-apps/). The same three tests run on Android and iOS:
+
+- `NewListIsEmpty`: a new list shows the empty message
+- `AddIsDisabledUntilYouTypeSomething`: Add is disabled until the entry has text
+- `AddedItemsAppearInOrder`: added items appear in order, and the entry clears
+
+`Groceries.UITests.Shared/` holds the tests and the `ShoppingListPage` page object. The Android and iOS projects each add an `AppiumSetup` class that starts the driver.
+
+| Android | iOS |
+| --- | --- |
+| <img src="docs/ui-test-android.png" width="240" alt="Groceries on Android after the AddedItemsAppearInOrder test"> | <img src="docs/ui-test-ios.png" width="240" alt="Groceries on iOS after the AddedItemsAppearInOrder test"> |
+
+### Run them
+
+You need Node.js, Appium 3 and its drivers:
+
+```bash
+npm install -g appium@3
+appium driver install uiautomator2
+appium driver install xcuitest
+```
+
+Start Appium in its own terminal with `appium`. Then, for Android, start an emulator and run:
+
+```bash
+dotnet publish Groceries/Groceries.csproj -f net10.0-android -c Release
+dotnet test UITests/Groceries.UITests.Android
+```
+
+For iOS, build for the simulator and run:
+
+```bash
+dotnet build Groceries/Groceries.csproj -f net10.0-ios -p:RuntimeIdentifier=iossimulator-arm64
+dotnet test UITests/Groceries.UITests.iOS
+```
+
+The iOS tests use the "iPhone 17 Pro" simulator. Set `IOS_SIMULATOR` to use another. `APPIUM_URL`, `GROCERIES_APK` and `GROCERIES_APP` override the server address and app paths. Each test saves a screenshot to `screenshots/` in the test output folder and attaches it to the result.

@@ -1,3 +1,7 @@
 <Solution>
+  <Folder Name="/UITests/">
+    <Project Path="UITests/Groceries.UITests.Android/Groceries.UITests.Android.csproj" />
+    <Project Path="UITests/Groceries.UITests.iOS/Groceries.UITests.iOS.csproj" />
+  </Folder>
   <Project Path="Groceries/Groceries.csproj" />
 </Solution>
