@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Groceries"
+             x:Class="Groceries.MainPage"
+             x:DataType="local:MainViewModel"
+             Title="Groceries">
+    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="12" Padding="16">
+        <HorizontalStackLayout Spacing="12">
+            <Image Source="cart.png" HeightRequest="40" WidthRequest="40" />
+            <Label Text="Shopping list"
+                   Style="{StaticResource SubHeadline}"
+                   VerticalOptions="Center"
+                   SemanticProperties.HeadingLevel="Level1" />
+        </HorizontalStackLayout>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Entry Text="{Binding NewItem}"
+                   Placeholder="Add an item"
+                   ReturnCommand="{Binding AddCommand}" />
+            <Button Grid.Column="1" Text="Add" Command="{Binding AddCommand}" />
+        </Grid>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Items}">
+            <CollectionView.EmptyView>
+                <Label Text="Your list is empty. Add something above."
+                       TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"
+                       Padding="0,8" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <Label Text="{Binding .}" FontSize="18" Padding="0,10" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
